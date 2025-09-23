@@ -2,12 +2,12 @@ const key = "ac49dec52f834ec75573097c77c97897"
 
 function showInfo(dados) {
     console.log(dados)
-    document.querySelector(".city-name").innerHTML = "Tempo em " + dados.name
+    document.querySelector(".city-name").innerHTML = dados.name
     document.querySelector(".temp").innerHTML = Math.floor(dados.main.temp) + "ºC"
     document.querySelector(".prev").innerHTML = dados.weather[0].description
     document.querySelector(".humidity").innerHTML = dados.main.humidity + "%"
     document.querySelector(".img-icon").src = `https://openweathermap.org/img/wn/${dados.weather[0].icon}.png`
-
+    document.querySelector(".wind").innerHTML = Math.floor(dados.wind.speed) + "km/h"
 }
 
 async function searchCity(city) {
@@ -28,7 +28,11 @@ function findCity() {
    searchCity(city)
 }
 
-
+function handleEnter(event) {
+    if (event.key === 'Enter') {
+        findCity();
+    }
+}
 
 
 
